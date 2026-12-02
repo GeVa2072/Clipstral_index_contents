@@ -28,6 +28,8 @@ class Settings:
         self.wyoming_openai_url = str(get("WYOMING_OPENAI_URL", "http://localhost:8000")).rstrip("/")
         self.wyoming_api_key = get("WYOMING_API_KEY", "")
         self.whisper_model = get("WHISPER_MODEL", "base")
+        self.audio_chunk_seconds = int(get("AUDIO_CHUNK_SECONDS", "600"))
+        self.audio_chunk_overlap = int(get("AUDIO_CHUNK_OVERLAP", "5"))
         self.dedup_threshold = float(get("DEDUP_THRESHOLD", "0.97"))
         self.keyframes_per_video = int(get("KEYFRAMES_PER_VIDEO", "5"))
         self.image_max_size = int(get("IMAGE_MAX_SIZE", "1024"))

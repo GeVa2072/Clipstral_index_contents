@@ -7,6 +7,8 @@ embedding_dim: 1024
 wyoming_openai_url: http://localhost:8000
 wyoming_api_key: ""
 whisper_model: base
+audio_chunk_seconds: 600
+audio_chunk_overlap: 5
 dedup_threshold: 0.97
 keyframes_per_video: 5
 image_max_size: 1024

@@ -42,6 +42,8 @@ Copier `.env.example` en `.env` et renseigner :
 | `EMBEDDING_DIM` | Dimension des vecteurs (doit correspondre au schéma SQL) |
 | `WYOMING_OPENAI_URL` | Endpoint Wyoming OpenAI (speaches) |
 | `WHISPER_MODEL` | Modèle Whisper demandé à Wyoming |
+| `AUDIO_CHUNK_SECONDS` | Durée max par chunk audio envoyé à Wyoming (0 = désactivé, défaut 600s) |
+| `AUDIO_CHUNK_OVERLAP` | Chevauchement entre chunks en secondes (évite de couper un mot) |
 | `DEDUP_THRESHOLD` | Seuil de similarité cosinus (0.97 = quasi-doublons) |
 | `KEYFRAMES_PER_VIDEO` | Nombre de keyframes extraites par vidéo |
 
@@ -82,4 +84,5 @@ Le scan est incrémental : un fichier est réindexé uniquement si `path`/`size`
 
 - La déduplication repose sur la similarité cosinus des embeddings (pas de hash de fichier), donc robuste aux fichiers tronqués ou renommés.
 - Les films sont indexés via keyframes (embedding image moyen) + transcription audio ; la musique via sa transcription.
+- Les fichiers audio/vidéo longs sont découpés en chunks (`AUDIO_CHUNK_SECONDS`, 16 kHz mono via ffmpeg) transcrits un par un puis recollés — évite les timeouts/limites de Wyoming sur les films.
 - Le conteneur n'a pas besoin de GPU : embeddings et transcription sont délégués à LiteLLM et Wyoming.
