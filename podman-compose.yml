@@ -1,0 +1,16 @@
+services:
+  clipstral-indexer:
+    build: .
+    image: localhost/clipstral-indexer:latest
+    container_name: clipstral-indexer
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /data
+      CONFIG_FILE: /app/config.yaml
+    volumes:
+      - ${NAS_MOUNT:-/mnt/nas}:/data:ro
+      - ./config.yaml:/app/config.yaml:ro
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
