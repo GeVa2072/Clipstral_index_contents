@@ -1,0 +1,15 @@
+data_dir: /data
+database_url: postgresql://postgres:postgres@localhost:5432/nas_index
+litellm_api_base: http://localhost:4000
+litellm_api_key: ""
+embedding_model: clipstral
+embedding_dim: 1024
+wyoming_openai_url: http://localhost:8000
+wyoming_api_key: ""
+whisper_model: base
+dedup_threshold: 0.97
+keyframes_per_video: 5
+image_max_size: 1024
+batch_size: 16
+scan_workers: 4
+request_timeout: 300
